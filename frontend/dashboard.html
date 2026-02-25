@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .dashboard-container {
+            background: white;
+            padding: 40px;
+            width: 500px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .welcome {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #4e73df;
+            font-weight: bold;
+        }
+
+        .card {
+            background: #f8f9fc;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .logout-btn {
+            background: #e74a3b;
+            margin-top: 20px;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <div class="welcome" id="welcomeText"></div>
+
+        <div class="card">
+            <h3>Your Dashboard</h3>
+            <p>This is your secure area.</p>
+        </div>
+
+        <div class="card">
+            <p>You are successfully logged in 🎉</p>
+        </div>
+
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <script>
+        const username = localStorage.getItem("username");
+
+        if (!username) {
+            window.location.href = "index.html";
+        } else {
+            document.getElementById("welcomeText").innerText =
+                "Welcome, " + username + " 👋";
+        }
+
+        function logout() {
+            localStorage.removeItem("username");
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+</html>
